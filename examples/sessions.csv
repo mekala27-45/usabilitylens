@@ -1,0 +1,6 @@
+participant,segment,task,task_name,target_seconds,outcome,seconds,errors,assists,satisfaction,issue,severity,quote
+P01,new,pay,Pay for the order,90,success,74,1,0,4,Total unclear before payment,2,I was not sure what the final total was
+P02,new,pay,Pay for the order,90,partial,131,3,1,2,Total unclear before payment,3,The fees appeared at the end
+P03,returning,pay,Pay for the order,90,success,63,0,0,5,,,
+P04,new,track,Track the order,45,fail,88,2,0,2,Delivery status label confusing,2,Dispatched does not tell me the date
+P05,returning,track,Track the order,45,success,31,0,0,4,,,

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>usabilitylens live demo</title>
+<meta name="description" content="Usability study notes to task metrics, clustered issues, severity, and ranked recommendations.">
+<style>
+:root{--ink:#17203a;--muted:#5b6b8c;--card:#fff;--line:#e3e9f6;--teal:#0d9488;--violet:#7c3aed;--rose:#e11d48;--amber:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f4f7fd;line-height:1.55}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.hero{background:linear-gradient(120deg,#0f766e,#2563eb 55%,#7c3aed);color:#fff;padding:3.2rem 1.25rem 4.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);top:-160px;right:-90px}
+.wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.hero h1{margin:0;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em}
+.hero p{max-width:640px;font-size:1.12rem;opacity:.94}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:.25rem .8rem;border-radius:999px;font-size:.85rem;margin-bottom:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:-3rem auto 0;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 12px 30px rgba(23,32,58,.10)}
+.stat b{display:block;font-size:1.9rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.9rem}
+main{padding:0 1.25rem 3rem}
+section{margin-top:2.6rem}
+h2{font-size:1.55rem;letter-spacing:-.01em;margin-bottom:.4rem}
+.sub{color:var(--muted);margin-top:0;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;box-shadow:0 6px 18px rgba(23,32,58,.06)}
+.card h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.bar{height:10px;background:#e8eef9;border-radius:999px;overflow:hidden;margin:.5rem 0}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#2563eb);width:0;transition:width 1s ease}
+.bar.warn i{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.meta{color:var(--muted);font-size:.92rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font:inherit;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.badge{display:inline-block;padding:.12rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.major{background:#ffe4e6;color:#9f1239}.minor{background:#fef3c7;color:#92400e}
+.priority{float:right;font-weight:800;font-size:1.3rem}
+blockquote{margin:.8rem 0 0;padding:.7rem 1rem;background:#f4f7fd;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;font-style:italic}
+blockquote footer{font-style:normal;color:var(--muted);font-size:.88rem;margin-top:.3rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.step::before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet));color:#fff;font-weight:800;margin-bottom:.6rem}
+footer.site{padding:2rem 1.25rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">Checkout usability round 3 - Shopfront</span>
+    <h1>usabilitylens</h1>
+    <p>Session notes in, ranked readout out. Task success with confidence intervals, clustered issues with severity and frequency, redacted evidence quotes, and the fix to make first.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="stats" aria-label="Study headline numbers">
+    <div class="stat"><b>71.6</b><span>usability score, grade B</span></div>
+    <div class="stat"><b>8</b><span>participants, 32 attempts</span></div>
+    <div class="stat"><b>59%</b><span>overall task success</span></div>
+    <div class="stat"><b>4</b><span>clustered findings, 2 major</span></div>
+    <div class="stat"><b>45% / 83%</b><span>new vs returning success</span></div>
+  </div>
+
+  <section aria-labelledby="tasks-h">
+    <h2 id="tasks-h">Task performance</h2>
+    <p class="sub">Adjusted success counts partial completion as half. Median time is shown against the target set before the round.</p>
+    <div class="grid" id="tasks"></div>
+  </section>
+
+  <section aria-labelledby="findings-h">
+    <h2 id="findings-h">Findings by priority</h2>
+    <p class="sub">Priority blends severity, participant frequency, and the failure share of the affected task. Quotes are redacted at ingest.</p>
+    <div class="filters" role="group" aria-label="Filter findings by severity">
+      <button type="button" data-filter="all" aria-pressed="true">All findings</button>
+      <button type="button" data-filter="major" aria-pressed="false">Major</button>
+      <button type="button" data-filter="minor" aria-pressed="false">Minor</button>
+    </div>
+    <p class="meta" id="filter-status" aria-live="polite"></p>
+    <div class="grid" id="findings"></div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <div class="steps">
+      <div class="step"><h3>Ingest and redact</h3><p class="meta">JSON or CSV session notes. Emails, cards, and secrets are stripped before anything is stored, and invalid studies refuse with every problem listed.</p></div>
+      <div class="step"><h3>Measure tasks</h3><p class="meta">Success with Wilson intervals, median and p90 time against target, errors, assists, and satisfaction, with small sample warnings kept visible.</p></div>
+      <div class="step"><h3>Cluster issues</h3><p class="meta">Explicit issues and problem sentences classify into nine themes and fold wording variants into one finding with participant frequency.</p></div>
+      <div class="step"><h3>Rank the fixes</h3><p class="meta">Severity, frequency, and task failure set the order. Each recommendation names the metric to move and how to validate it next round.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  Sample data from the planted demo study.
+  <a href="https://github.com/mekala27-45/usabilitylens">github.com/mekala27-45/usabilitylens</a>
+</footer>
+<script>
+const tasks=[
+ {name:"Find a product",success:75,adjusted:81,median:58,target:60,errors:0.88,satisfaction:3.88},
+ {name:"Apply a promo code",success:25,adjusted:44,median:82,target:45,errors:1.62,satisfaction:2.12},
+ {name:"Check out and pay",success:62,adjusted:75,median:126.5,target:120,errors:1.88,satisfaction:3.0},
+ {name:"Track the order",success:75,adjusted:81,median:36,target:45,errors:0.38,satisfaction:4.0}
+];
+const findings=[
+ {rank:1,title:"Promo code field hidden behind a link",theme:"Findability and navigation",severity:"major",priority:71.2,people:"6 of 8 participants (75%)",task:"Apply a promo code",quote:"I did not see where the promo code goes, it was hidden",who:"P01",fix:"Surface the entry point where people first look. Move adjusted success and median time on the promo task."},
+ {rank:2,title:"Address form rejects valid postcode",theme:"Error handling and recovery",severity:"major",priority:55.6,people:"3 of 8 participants (38%)",task:"Check out and pay",quote:"It kept saying my postcode was wrong, email me at [email]",who:"P02",fix:"Validate inline, keep entered values, write the fix into the message. Move errors per attempt."},
+ {rank:3,title:"Delivery status label confusing",theme:"Labels and terminology",severity:"minor",priority:35.0,people:"2 of 8 participants (25%)",task:"Track the order",quote:"The label said dispatched but I could not tell if it shipped",who:"P06",fix:"Rename to participant wording. Move errors per attempt and satisfaction."},
+ {rank:4,title:"Search results slow to load",theme:"Performance and waiting",severity:"minor",priority:35.0,people:"2 of 8 participants (25%)",task:"Find a product",quote:"Search was so slow I thought it had frozen",who:"P08",fix:"Show progress within a second and cache the slow step. Move median and p90 task time."}
+];
+const tasksEl=document.getElementById("tasks");
+tasksEl.innerHTML=tasks.map(t=>`
+ <article class="card">
+  <h3>${t.name}</h3>
+  <div class="bar${t.adjusted<60?" warn":""}"><i data-w="${t.adjusted}"></i></div>
+  <p class="meta"><strong>${t.success}% success</strong> (${t.adjusted}% adjusted)<br>
+  Median ${t.median}s vs target ${t.target}s<br>
+  ${t.errors} errors per attempt - satisfaction ${t.satisfaction}/5</p>
+ </article>`).join("");
+const findingsEl=document.getElementById("findings");
+const statusEl=document.getElementById("filter-status");
+function render(filter){
+ const shown=findings.filter(f=>filter==="all"||f.severity===filter);
+ findingsEl.innerHTML=shown.map(f=>`
+  <article class="card">
+   <span class="priority" title="Priority score">${f.priority}</span>
+   <span class="badge ${f.severity}">${f.severity}</span>
+   <h3>${f.rank}. ${f.title}</h3>
+   <p class="meta">${f.theme}<br>${f.people} - task: ${f.task}</p>
+   <blockquote>${f.quote}<footer>${f.who}, redacted at ingest</footer></blockquote>
+   <p class="meta"><strong>Fix:</strong> ${f.fix}</p>
+  </article>`).join("");
+ statusEl.textContent="Showing "+shown.length+" of "+findings.length+" findings.";
+}
+render("all");
+document.querySelectorAll(".filters button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  btn.setAttribute("aria-pressed","true");
+  render(btn.dataset.filter);
+ });
+});
+requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(el=>el.style.width=el.dataset.w+"%"));
+</script>
+</body>
+</html>
