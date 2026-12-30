@@ -1,0 +1,427 @@
+{
+  "study": {
+    "name": "Checkout usability round 3",
+    "product": "Shopfront"
+  },
+  "tasks": [
+    {
+      "id": "find-product",
+      "name": "Find a product",
+      "goal": "Find trail shoes under a set budget",
+      "target_seconds": 60
+    },
+    {
+      "id": "apply-promo",
+      "name": "Apply a promo code",
+      "goal": "Apply the WELCOME10 code",
+      "target_seconds": 45
+    },
+    {
+      "id": "checkout-pay",
+      "name": "Check out and pay",
+      "goal": "Complete checkout with a saved card",
+      "target_seconds": 120
+    },
+    {
+      "id": "track-order",
+      "name": "Track the order",
+      "goal": "Find the delivery date",
+      "target_seconds": 45
+    }
+  ],
+  "sessions": [
+    {
+      "participant": "P01",
+      "segment": "new",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "success",
+          "seconds": 52,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 5
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "partial",
+          "seconds": 88,
+          "errors": 2,
+          "assists": 1,
+          "satisfaction": 2,
+          "issues": [
+            {
+              "title": "Promo code field hidden behind a link",
+              "severity": 3
+            }
+          ],
+          "quotes": [
+            "I did not see where the promo code goes, it was hidden"
+          ]
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "success",
+          "seconds": 118,
+          "errors": 1,
+          "assists": 0,
+          "satisfaction": 4
+        },
+        {
+          "task": "track-order",
+          "outcome": "success",
+          "seconds": 34,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 5
+        }
+      ]
+    },
+    {
+      "participant": "P02",
+      "segment": "new",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "success",
+          "seconds": 64,
+          "errors": 1,
+          "assists": 0,
+          "satisfaction": 4
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "fail",
+          "seconds": 121,
+          "errors": 3,
+          "assists": 1,
+          "satisfaction": 1,
+          "issues": [
+            {
+              "title": "Promo code field hidden behind a link",
+              "severity": 3
+            }
+          ]
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "partial",
+          "seconds": 164,
+          "errors": 3,
+          "assists": 1,
+          "satisfaction": 2,
+          "issues": [
+            {
+              "title": "Address form rejects valid postcode",
+              "severity": 3
+            }
+          ],
+          "quotes": [
+            "It kept saying my postcode was wrong, email me at sam@example.com"
+          ]
+        },
+        {
+          "task": "track-order",
+          "outcome": "success",
+          "seconds": 41,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 4
+        }
+      ]
+    },
+    {
+      "participant": "P03",
+      "segment": "returning",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "success",
+          "seconds": 38,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 5
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "success",
+          "seconds": 39,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 4
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "success",
+          "seconds": 96,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 5,
+          "notes": "Smooth run, no hesitation at payment."
+        },
+        {
+          "task": "track-order",
+          "outcome": "success",
+          "seconds": 27,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 5
+        }
+      ]
+    },
+    {
+      "participant": "P04",
+      "segment": "new",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "partial",
+          "seconds": 97,
+          "errors": 2,
+          "assists": 1,
+          "satisfaction": 3,
+          "issues": [
+            {
+              "title": "Search results slow to load",
+              "severity": 2
+            }
+          ]
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "fail",
+          "seconds": 132,
+          "errors": 2,
+          "assists": 0,
+          "satisfaction": 1,
+          "issues": [
+            {
+              "title": "Promo field hidden",
+              "severity": 4
+            }
+          ],
+          "quotes": [
+            "I gave up looking for the discount box"
+          ]
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "fail",
+          "seconds": 181,
+          "errors": 4,
+          "assists": 1,
+          "satisfaction": 1,
+          "issues": [
+            {
+              "title": "Address form rejects valid postcode",
+              "severity": 4
+            }
+          ]
+        },
+        {
+          "task": "track-order",
+          "outcome": "partial",
+          "seconds": 58,
+          "errors": 1,
+          "assists": 0,
+          "satisfaction": 3,
+          "issues": [
+            {
+              "title": "Delivery status label confusing",
+              "severity": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P05",
+      "segment": "returning",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "success",
+          "seconds": 45,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 4
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "partial",
+          "seconds": 76,
+          "errors": 1,
+          "assists": 1,
+          "satisfaction": 3,
+          "issues": [
+            {
+              "title": "Promo code field hidden behind a link",
+              "severity": 2
+            }
+          ]
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "success",
+          "seconds": 121,
+          "errors": 2,
+          "assists": 0,
+          "satisfaction": 3
+        },
+        {
+          "task": "track-order",
+          "outcome": "success",
+          "seconds": 31,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 4
+        }
+      ]
+    },
+    {
+      "participant": "P06",
+      "segment": "new",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "success",
+          "seconds": 71,
+          "errors": 1,
+          "assists": 0,
+          "satisfaction": 3
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "success",
+          "seconds": 58,
+          "errors": 1,
+          "assists": 0,
+          "satisfaction": 3
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "partial",
+          "seconds": 149,
+          "errors": 3,
+          "assists": 1,
+          "satisfaction": 2,
+          "issues": [
+            {
+              "title": "Address form postcode error with no fix shown",
+              "severity": 3
+            }
+          ]
+        },
+        {
+          "task": "track-order",
+          "outcome": "fail",
+          "seconds": 84,
+          "errors": 2,
+          "assists": 0,
+          "satisfaction": 2,
+          "issues": [
+            {
+              "title": "Delivery status label confusing",
+              "severity": 2
+            }
+          ],
+          "quotes": [
+            "The label said dispatched but I could not tell if it shipped"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P07",
+      "segment": "returning",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "success",
+          "seconds": 41,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 5
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "partial",
+          "seconds": 69,
+          "errors": 2,
+          "assists": 0,
+          "satisfaction": 2,
+          "notes": "Promo code field hidden, participant needed a hint."
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "success",
+          "seconds": 104,
+          "errors": 1,
+          "assists": 0,
+          "satisfaction": 4
+        },
+        {
+          "task": "track-order",
+          "outcome": "success",
+          "seconds": 29,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 5
+        }
+      ]
+    },
+    {
+      "participant": "P08",
+      "segment": "new",
+      "attempts": [
+        {
+          "task": "find-product",
+          "outcome": "fail",
+          "seconds": 118,
+          "errors": 3,
+          "assists": 1,
+          "satisfaction": 2,
+          "issues": [
+            {
+              "title": "Search results slow to load",
+              "severity": 2
+            }
+          ],
+          "quotes": [
+            "Search was so slow I thought it had frozen"
+          ]
+        },
+        {
+          "task": "apply-promo",
+          "outcome": "abandoned",
+          "seconds": 143,
+          "errors": 2,
+          "assists": 0,
+          "satisfaction": 1,
+          "issues": [
+            {
+              "title": "Promo field hidden",
+              "severity": 3
+            }
+          ]
+        },
+        {
+          "task": "checkout-pay",
+          "outcome": "success",
+          "seconds": 132,
+          "errors": 1,
+          "assists": 0,
+          "satisfaction": 3
+        },
+        {
+          "task": "track-order",
+          "outcome": "success",
+          "seconds": 38,
+          "errors": 0,
+          "assists": 0,
+          "satisfaction": 4
+        }
+      ]
+    }
+  ]
+}
